@@ -191,6 +191,17 @@ export class EnvironmentVariables {
   @MinLength(16)
   WHATSAPP_VERIFY_TOKEN?: string;
 
+  /** Key for the WhatsApp campaign account secrets (token, app secret) stored in the database. Required before a campaign number is connected. */
+  @IsOptional()
+  @IsString()
+  @MinLength(32)
+  WHATSAPP_CAMPAIGN_ENCRYPTION_KEY?: string;
+
+  /** Public HTTPS origin of this API, shown in the campaign webhook URL (e.g. https://api.example.sa). */
+  @IsOptional()
+  @IsUrl({ require_tld: false })
+  API_PUBLIC_URL?: string;
+
   /** Name of the Arabic invitation template submitted to Meta (ADR-0003). */
   @IsString()
   WHATSAPP_INVITATION_TEMPLATE = 'athar_invitation';

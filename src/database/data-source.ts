@@ -26,6 +26,13 @@ import { PaymentAttempt } from '../modules/payments/entities/payment-attempt.ent
 import { WebhookReceipt } from '../modules/payments/entities/webhook-receipt.entity';
 import { PushSubscription } from '../modules/push/entities/push-subscription.entity';
 import { User } from '../modules/users/entities/user.entity';
+import { WaCampaignAccount } from '../modules/whatsapp-campaigns/entities/whatsapp-account.entity';
+import { WaCampaignRecipient } from '../modules/whatsapp-campaigns/entities/whatsapp-campaign-recipient.entity';
+import { WaCampaign } from '../modules/whatsapp-campaigns/entities/whatsapp-campaign.entity';
+import { WaCampaignInbound } from '../modules/whatsapp-campaigns/entities/whatsapp-inbound.entity';
+import { WaCampaignMedia } from '../modules/whatsapp-campaigns/entities/whatsapp-media.entity';
+import { WaCampaignOptOut } from '../modules/whatsapp-campaigns/entities/whatsapp-opt-out.entity';
+import { WaCampaignReply } from '../modules/whatsapp-campaigns/entities/whatsapp-reply.entity';
 
 export const ENTITIES = [
   User,
@@ -51,6 +58,13 @@ export const ENTITIES = [
   WhatsappReply,
   WhatsappMedia,
   PushSubscription,
+  WaCampaignAccount,
+  WaCampaignRecipient,
+  WaCampaign,
+  WaCampaignInbound,
+  WaCampaignMedia,
+  WaCampaignOptOut,
+  WaCampaignReply,
 ];
 
 /** Shared by the Nest app, the migration CLI and the admin CLI. `synchronize` is always off. */
