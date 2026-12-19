@@ -227,6 +227,8 @@ export const MESSAGES = {
   'whatsapp.campaigns.app_id_missing':
     'معرّف التطبيق (App ID) مطلوب لرفع صورة القالب.',
   'whatsapp.campaigns.number_in_use': 'هذا الرقم مربوط بحساب آخر.',
+  'whatsapp.campaigns.managed_by_env':
+    'رقم واتساب يُدار من إعدادات الدعوات (WHATSAPP_*) ولا يُعدّل من هنا.',
   'whatsapp.campaigns.meta_unreachable':
     'تعذر الوصول إلى واتساب الآن. حاول مرة أخرى بعد قليل.',
   'whatsapp.campaigns.verify_failed': 'تعذر التحقق من الرقم.',

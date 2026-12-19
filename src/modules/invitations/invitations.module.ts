@@ -36,6 +36,7 @@ import { WhatsappSweeperJob } from './whatsapp/whatsapp-sweeper.job';
 import { WhatsappWebhookController } from './whatsapp/whatsapp-webhook.controller';
 import { WhatsappTemplatesService } from './whatsapp/whatsapp-templates.service';
 import { WhatsappWebhookService } from './whatsapp/whatsapp-webhook.service';
+import { WaCampaignsModule } from '../whatsapp-campaigns/whatsapp-campaigns.module';
 import { WhatsappDemoController } from './whatsapp/whatsapp-demo.controller';
 import { WhatsappBotService } from './whatsapp/whatsapp-bot.service';
 import { WhatsappDemoService } from './whatsapp/whatsapp-demo.service';
@@ -56,6 +57,7 @@ import { WhatsappDemoService } from './whatsapp/whatsapp-demo.service';
     AuthModule,
     EventsModule,
     PushModule,
+    WaCampaignsModule,
   ],
   controllers: [
     AdminRsvpReviewsController,

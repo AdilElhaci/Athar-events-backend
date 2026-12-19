@@ -83,6 +83,10 @@ export class WaCampaignAccountDto {
   @ApiProperty({ nullable: true }) lastWebhookAt!: Date | null;
   @ApiProperty({ description: 'Paste into Meta → WhatsApp → Configuration.' })
   webhookUrl!: string;
+  @ApiProperty({
+    description: 'True when the invitation settings provide the number.',
+  })
+  managedByEnv!: boolean;
   @ApiProperty({ description: 'Paste into Meta next to the webhook URL.' })
   verifyToken!: string;
   @ApiProperty({ description: 'Masked token, e.g. ••••a1b2.' })
