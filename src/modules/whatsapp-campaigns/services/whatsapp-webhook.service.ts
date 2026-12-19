@@ -161,6 +161,29 @@ export class WaCampaignWebhookService {
     return !!(await this.accounts.findByVerifyToken(token));
   }
 
+  /**
+   * Called by the invitations webhook after Meta's signature was checked with the
+   * same app secret: applies statuses and replies of the connected numbers.
+   */
+  async forwardVerified(body: unknown): Promise<void> {
+    if (str(obj(body)?.object) !== 'whatsapp_business_account') return;
+    const changes = arr(obj(body)?.entry).flatMap((entry) =>
+      arr(obj(entry)?.changes)
+        .map((change) => obj(change))
+        .filter((change) => str(change?.field) === 'messages')
+        .map((change) => obj(change?.value)),
+    );
+    const trusted = new Map<string, WaCampaignAccount>();
+    for (const value of changes) {
+      const id = str(obj(value?.metadata)?.phone_number_id);
+      if (!id || trusted.has(id)) continue;
+      const account = await this.accounts.findByPhoneNumberId(id);
+      if (account) trusted.set(id, account);
+    }
+    if (trusted.size === 0) return;
+    await this.apply(changes, trusted, { statuses: 0, messages: 0 });
+  }
+
   /** Verifies and applies one delivery. Throws on a database failure so Meta retries. */
   async handle(
     rawBody: Buffer | undefined,
@@ -197,6 +220,15 @@ export class WaCampaignWebhookService {
       );
     }
 
+    return this.apply(changes, trusted, summary);
+  }
+
+  /** Applies the changes of trusted numbers; shared by both webhook routes. */
+  private async apply(
+    changes: ReturnType<typeof obj>[],
+    trusted: Map<string, WaCampaignAccount>,
+    summary: WebhookSummary,
+  ): Promise<WebhookSummary> {
     const downloads: string[] = [];
     const pushes: string[] = [];
     for (const value of changes) {

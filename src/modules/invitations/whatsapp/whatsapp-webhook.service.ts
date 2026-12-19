@@ -26,6 +26,7 @@ import {
   WhatsappMessageState,
 } from '../entities/whatsapp-message.entity';
 import { usedCount } from '../replacements.service';
+import { WaCampaignWebhookService } from '../../whatsapp-campaigns/services/whatsapp-webhook.service';
 import { BotInbound, WhatsappBotService } from './whatsapp-bot.service';
 import { DemoInbound, WhatsappDemoService } from './whatsapp-demo.service';
 import {
@@ -175,6 +176,7 @@ export class WhatsappWebhookService {
     private readonly bot: WhatsappBotService,
     private readonly media: InboxMediaService,
     private readonly inboxPush: InboxPushService,
+    private readonly campaigns: WaCampaignWebhookService,
     config: ConfigService<EnvironmentVariables, true>,
   ) {
     this.appSecret = config.get('WHATSAPP_APP_SECRET', { infer: true }) ?? null;
@@ -253,6 +255,12 @@ export class WhatsappWebhookService {
     for (const id of pushes) void this.inboxPush.onInbound(id);
     // D-47: Meta's media links expire, so fetch the file now; the sweeper retries failures.
     for (const id of downloads) void this.media.download(id);
+    // Same app, same signature: the campaign statuses and replies of this number too.
+    await this.campaigns
+      .forwardVerified(body)
+      .catch((error: Error) =>
+        this.logger.warn(`Campaign forward failed: ${error.name}`),
+      );
     return summary;
   }
 

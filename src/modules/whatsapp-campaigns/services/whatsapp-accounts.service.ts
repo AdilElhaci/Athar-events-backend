@@ -1,5 +1,10 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { HttpStatus, Injectable, Logger } from '@nestjs/common';
+import {
+  HttpStatus,
+  Injectable,
+  Logger,
+  OnApplicationBootstrap,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, IsNull, Repository } from 'typeorm';
@@ -25,8 +30,67 @@ export const hashVerifyToken = (token: string) =>
 
 /** Connected WhatsApp numbers: storage, verification with Meta, API access. */
 @Injectable()
-export class WaCampaignAccountsService {
+export class WaCampaignAccountsService implements OnApplicationBootstrap {
   private readonly logger = new Logger(WaCampaignAccountsService.name);
+
+  /** Startup: the number of the invitation settings (WHATSAPP_*) is the campaign number too. */
+  async onApplicationBootstrap(): Promise<void> {
+    await this.syncFromEnv().catch((error: Error) =>
+      this.logger.warn(`Campaign account sync failed: ${error.name}`),
+    );
+  }
+
+  /** True when the invitation settings provide the number; then it is not edited here. */
+  isManagedByEnv(): boolean {
+    return this.envAccount() !== null;
+  }
+
+  private envAccount() {
+    const phoneNumberId = this.config.get('WHATSAPP_PHONE_NUMBER_ID', {
+      infer: true,
+    });
+    const wabaId = this.config.get('WHATSAPP_WABA_ID', { infer: true });
+    const accessToken = this.config.get('WHATSAPP_ACCESS_TOKEN', {
+      infer: true,
+    });
+    const appSecret = this.config.get('WHATSAPP_APP_SECRET', { infer: true });
+    if (!phoneNumberId || !wabaId || !accessToken || !appSecret) return null;
+    return {
+      phoneNumberId,
+      wabaId,
+      accessToken,
+      appSecret,
+      appId: this.config.get('WHATSAPP_APP_ID', { infer: true }) ?? null,
+      verifyToken:
+        this.config.get('WHATSAPP_VERIFY_TOKEN', { infer: true }) ?? null,
+    };
+  }
+
+  /** Copies the invitation settings into the platform row (no Meta call: invitations verified them). */
+  async syncFromEnv(): Promise<void> {
+    const env = this.envAccount();
+    if (!env) return;
+    const existing = await this.find(null);
+    const verifyToken =
+      env.verifyToken ??
+      this.secrets.decryptSafe(existing?.verifyTokenEncrypted) ??
+      randomBytes(24).toString('base64url');
+    await this.repository.save(
+      this.repository.create({
+        ...existing,
+        workspaceId: null,
+        wabaId: env.wabaId,
+        phoneNumberId: env.phoneNumberId,
+        appId: env.appId,
+        accessTokenEncrypted: this.secrets.encrypt(env.accessToken),
+        appSecretEncrypted: this.secrets.encrypt(env.appSecret),
+        verifyTokenEncrypted: this.secrets.encrypt(verifyToken),
+        verifyTokenHash: hashVerifyToken(verifyToken),
+        dailyLimit: existing?.dailyLimit ?? 250,
+        verifiedAt: new Date(),
+      }),
+    );
+  }
 
   constructor(
     @InjectRepository(WaCampaignAccount)
@@ -101,6 +165,9 @@ export class WaCampaignAccountsService {
     scope: WaCampaignScope,
     dto: SaveWaCampaignAccountDto,
   ): Promise<WaCampaignAccountDto> {
+    if (this.isManagedByEnv()) {
+      throw new I18nConflictException('whatsapp.campaigns.managed_by_env');
+    }
     const existing = await this.find(scope);
     const accessToken =
       dto.accessToken ??
@@ -179,6 +246,9 @@ export class WaCampaignAccountsService {
   }
 
   async remove(scope: WaCampaignScope): Promise<void> {
+    if (this.isManagedByEnv()) {
+      throw new I18nConflictException('whatsapp.campaigns.managed_by_env');
+    }
     await this.repository.delete({ workspaceId: scope ?? IsNull() });
   }
 
@@ -212,7 +282,10 @@ export class WaCampaignAccountsService {
     const origin = (
       this.config.get('API_PUBLIC_URL', { infer: true }) ?? ''
     ).replace(/\/+$/, '');
-    return `${origin}/api/wa-campaigns/webhook`;
+    // One app has one webhook URL: the invitation one forwards campaign events too.
+    return this.isManagedByEnv()
+      ? `${origin}/api/whatsapp/webhook`
+      : `${origin}/api/wa-campaigns/webhook`;
   }
 
   private async toView(
@@ -230,6 +303,7 @@ export class WaCampaignAccountsService {
       verifiedAt: account.verifiedAt,
       lastWebhookAt: account.lastWebhookAt,
       webhookUrl: this.webhookUrl(),
+      managedByEnv: this.isManagedByEnv(),
       verifyToken: this.secrets.decryptSafe(account.verifyTokenEncrypted) ?? '',
       accessTokenPreview: this.secrets.mask(token) ?? '',
       hasAppSecret: !!this.secrets.decryptSafe(account.appSecretEncrypted),

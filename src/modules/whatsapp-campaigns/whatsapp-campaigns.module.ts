@@ -71,5 +71,6 @@ import { WaCampaignWebhookController } from './whatsapp-webhook.controller';
     WaCampaignQueue,
     WaCampaignSecretService,
   ],
+  exports: [WaCampaignWebhookService],
 })
 export class WaCampaignsModule {}
