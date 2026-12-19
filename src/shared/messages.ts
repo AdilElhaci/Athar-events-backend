@@ -216,6 +216,100 @@ export const MESSAGES = {
   'push.test_sent': 'أُرسل إشعار تجريبي إلى أجهزتك.',
   'user.phone_invalid':
     'رقم الجوال غير صحيح. أدخل رقماً سعودياً مثل 05XXXXXXXX.',
+  'whatsapp.campaigns.account_retrieved': 'تم جلب إعدادات رقم واتساب.',
+  'whatsapp.campaigns.account_saved': 'تم حفظ رقم واتساب والتحقق منه.',
+  'whatsapp.campaigns.account_deleted': 'تم فصل رقم واتساب.',
+  'whatsapp.campaigns.account_not_configured':
+    'لم يتم ربط رقم واتساب بعد. أضف بيانات الرقم من الإعدادات.',
+  'whatsapp.campaigns.token_required': 'رمز الوصول (Access Token) مطلوب.',
+  'whatsapp.campaigns.app_secret_required':
+    'المفتاح السري للتطبيق (App Secret) مطلوب.',
+  'whatsapp.campaigns.app_id_missing':
+    'معرّف التطبيق (App ID) مطلوب لرفع صورة القالب.',
+  'whatsapp.campaigns.number_in_use': 'هذا الرقم مربوط بحساب آخر.',
+  'whatsapp.campaigns.meta_unreachable':
+    'تعذر الوصول إلى واتساب الآن. حاول مرة أخرى بعد قليل.',
+  'whatsapp.campaigns.verify_failed': 'تعذر التحقق من الرقم.',
+  'whatsapp.campaigns.waba_failed':
+    'تعذر الوصول إلى حساب واتساب للأعمال (WABA).',
+  'whatsapp.campaigns.webhook_signature': 'توقيع الطلب غير صالح.',
+  'whatsapp.campaigns.templates_retrieved': 'تم جلب القوالب.',
+  'whatsapp.campaigns.templates_unavailable':
+    'تعذر جلب القوالب من واتساب الآن.',
+  'whatsapp.campaigns.template_created': 'تم إرسال القالب للمراجعة لدى واتساب.',
+  'whatsapp.campaigns.template_deleted': 'تم حذف القالب.',
+  'whatsapp.campaigns.template_exists': 'يوجد قالب بهذا الاسم واللغة.',
+  'whatsapp.campaigns.template_create_failed': 'رفض واتساب إنشاء القالب.',
+  'whatsapp.campaigns.template_delete_failed': 'رفض واتساب حذف القالب.',
+  'whatsapp.campaigns.template_invalid': 'بيانات القالب غير صالحة.',
+  'whatsapp.campaigns.template_header_invalid':
+    'العنوان والتذييل سطر واحد بدون متغيرات.',
+  'whatsapp.campaigns.template_variables_invalid':
+    'المتغيرات يجب أن تكون مرقمة بالترتيب (1، 2، …)، مع مثال لكل متغير، ولا يبدأ النص أو ينتهي بمتغير.',
+  'whatsapp.campaigns.template_not_found':
+    'القالب غير موجود أو لم تتم الموافقة عليه.',
+  'whatsapp.campaigns.template_not_sendable':
+    'هذا القالب غير مدعوم للإرسال من هنا.',
+  'whatsapp.campaigns.template_parameters': 'قيم المتغيرات ناقصة أو غير صالحة.',
+  'whatsapp.campaigns.sample_required':
+    'قالب العنوان المصوّر يحتاج صورة نموذجية.',
+  'whatsapp.campaigns.sample_failed': 'تعذر رفع الصورة النموذجية إلى واتساب.',
+  'whatsapp.campaigns.created': 'تم إنشاء مسودة حملة واتساب.',
+  'whatsapp.campaigns.retrieved': 'تم جلب حملات واتساب.',
+  'whatsapp.campaigns.retrieved_one': 'تم جلب حملة واتساب.',
+  'whatsapp.campaigns.updated': 'تم تحديث الحملة.',
+  'whatsapp.campaigns.deleted': 'تم حذف الحملة.',
+  'whatsapp.campaigns.not_found': 'حملة واتساب غير موجودة.',
+  'whatsapp.campaigns.not_editable':
+    'يمكن تعديل أو حذف الحملات في حالة المسودة فقط.',
+  'whatsapp.campaigns.invalid_transition':
+    'هذا الإجراء غير مسموح في حالة الحملة الحالية.',
+  'whatsapp.campaigns.no_template': 'اختر قالباً معتمداً للحملة أولاً.',
+  'whatsapp.campaigns.no_audience': 'أضف أرقام المستلمين أولاً.',
+  'whatsapp.campaigns.variables_missing': 'حدد قيمة لكل متغير في القالب.',
+  'whatsapp.campaigns.header_image_missing': 'هذا القالب يحتاج صورة للعنوان.',
+  'whatsapp.campaigns.header_image_saved': 'تم حفظ صورة العنوان.',
+  'whatsapp.campaigns.header_upload_failed':
+    'تعذر رفع صورة العنوان إلى واتساب.',
+  'whatsapp.campaigns.image_invalid': 'الصورة يجب أن تكون JPEG أو PNG.',
+  'whatsapp.campaigns.file_invalid':
+    'نوع الملف غير مدعوم. المسموح: صورة JPEG/PNG أو PDF.',
+  'whatsapp.campaigns.file_too_large': 'حجم الملف أكبر من المسموح.',
+  'whatsapp.campaigns.excel_missing_file': 'أرفق ملف Excel.',
+  'whatsapp.campaigns.excel_not_xlsx': 'الملف يجب أن يكون بصيغة ‎.xlsx.',
+  'whatsapp.campaigns.excel_unreadable': 'تعذر قراءة ملف Excel.',
+  'whatsapp.campaigns.excel_missing_column':
+    'لم يتم العثور على عمود رقم الجوال (phone) في الصف الأول.',
+  'whatsapp.campaigns.excel_too_many_rows':
+    'الملف يحتوي على عدد صفوف أكبر من المسموح.',
+  'whatsapp.campaigns.audience_imported': 'تم استيراد الأرقام.',
+  'whatsapp.campaigns.audience_cleared': 'تم حذف جميع الأرقام.',
+  'whatsapp.campaigns.audience_summary': 'تم جلب ملخص الجمهور.',
+  'whatsapp.campaigns.recipients_retrieved': 'تم جلب المستلمين.',
+  'whatsapp.campaigns.stats_retrieved': 'تم جلب إحصائيات الحملة.',
+  'whatsapp.campaigns.phone_invalid':
+    'رقم الجوال غير صالح. استخدم الصيغة الدولية مثل ‎+9665XXXXXXXX.',
+  'whatsapp.campaigns.test_sent': 'تم إرسال الرسالة التجريبية.',
+  'whatsapp.campaigns.launched': 'بدأ إرسال الحملة.',
+  'whatsapp.campaigns.scheduled': 'تمت جدولة الحملة.',
+  'whatsapp.campaigns.unscheduled': 'تم إلغاء الجدولة وإرجاع الحملة إلى مسودة.',
+  'whatsapp.campaigns.schedule_in_past': 'وقت الجدولة يجب أن يكون في المستقبل.',
+  'whatsapp.campaigns.schedule_too_far':
+    'لا يمكن الجدولة لأكثر من 24 يوماً مقدماً.',
+  'whatsapp.campaigns.paused': 'تم إيقاف الإرسال مؤقتاً.',
+  'whatsapp.campaigns.resumed': 'تم استئناف الإرسال.',
+  'whatsapp.campaigns.cancelled': 'تم إلغاء الحملة.',
+  'whatsapp.campaigns.conversations_retrieved': 'تم جلب المحادثات.',
+  'whatsapp.campaigns.conversation_retrieved': 'تم جلب المحادثة.',
+  'whatsapp.campaigns.conversation_not_found': 'المحادثة غير موجودة.',
+  'whatsapp.campaigns.media_not_found': 'الملف غير موجود.',
+  'whatsapp.campaigns.reply_sent': 'تم إرسال الرسالة.',
+  'whatsapp.campaigns.reply_unknown':
+    'لم يؤكد واتساب الإرسال. تحقق من المحادثة قبل إعادة المحاولة.',
+  'whatsapp.campaigns.reply_failed': 'تعذر إرسال الرسالة.',
+  'whatsapp.campaigns.window_closed':
+    'انتهت مهلة 24 ساعة منذ آخر رسالة من العميل. أرسل قالباً معتمداً.',
+  'whatsapp.campaigns.opted_in': 'تم إلغاء إيقاف الرسائل لهذا الرقم.',
 } as const;
 
 export type ErrorCode = keyof typeof MESSAGES;
